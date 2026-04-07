@@ -1,36 +1,201 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+#  Interactive Wall Calendar Component
 
-## Getting Started
+## Overview
 
-First, run the development server:
+This project is a **frontend React/Next.js component** that replicates the aesthetic of a physical wall calendar while adding interactive and modern features.
+
+The component combines **visual design + functionality**, allowing users to:
+
+* Select date ranges
+* View a calendar with a hero image
+* Add and persist notes
+* Experience a responsive UI across devices
+
+---
+
+##  Features
+
+### Wall Calendar Aesthetic
+
+* Clean, modern UI inspired by a physical wall calendar
+* Dedicated **hero image section** paired with the calendar
+* Balanced layout with spacing, shadows, and rounded corners
+
+---
+
+###  Day Range Selector
+
+* Click once → select **start date**
+* Click again → select **end date**
+* Visual states:
+
+  * Start & End → Dark blue
+  *  In-between → Light blue
+*  **Hover Preview (Pro Feature)**:
+
+  * While selecting, hovering over dates previews the range dynamically
+
+---
+
+###  Notes Section
+
+* Users can write notes for the month or selected dates
+* Notes are stored using **localStorage**
+* Data persists even after page refresh
+
+---
+
+###  Month Navigation
+
+* Navigate between months using:
+
+  *  Prev button
+  *  Next button
+* Automatically updates year when crossing boundaries
+
+---
+
+### Fully Responsive Design
+
+#### Desktop:
+
+* Side-by-side layout (Image + Calendar)
+
+#### Mobile:
+
+* Stacked layout
+* Optimized spacing and font sizes
+* Fully touch-friendly interactions
+
+---
+
+##  Tech Stack
+
+* **Next.js (React)**
+* **Tailwind CSS**
+* **JavaScript (ES6+)**
+* **LocalStorage (for persistence)**
+
+---
+
+##  How to Run Locally
+
+1. Clone the repository:
+
+```bash
+git clone <your-repo-link>
+```
+
+2. Navigate to project folder:
+
+```bash
+cd calendar-app
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open in browser:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+##  Key Functional Logic
 
-To learn more about Next.js, take a look at the following resources:
+### Date Selection
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* First click sets `startDate`
+* Second click sets `endDate`
+* Range is calculated between them
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+### Hover Range Preview
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+* Uses `hoverDate` state
+* Dynamically highlights possible range before final selection
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+### Notes Persistence
+
+* Saved using:
+
+```js
+localStorage.setItem("notes", notes);
+```
+
+* Loaded on component mount
+
+---
+
+##  UX Enhancements
+
+* Smooth hover effects
+* Clear visual hierarchy
+* Interactive feedback on selection
+* Clean and minimal design
+
+---
+
+##  Project Structure
+
+```
+calendar-app/
+ ├── app/
+ │   ├── page.js
+ │   ├── layout.js
+ │
+ ├── components/
+ │   └── Calendar.js
+```
+
+---
+
+##  Demo Walkthrough (for video)
+
+Show:
+
+1. Calendar UI and layout
+2. Selecting a date range
+3. Hover preview effect
+4. Writing notes
+5. Resizing screen (responsive behavior)
+
+---
+
+## Future Improvements (Optional)
+
+* Real calendar alignment (correct weekday start)
+* Notes per date range
+* Holiday markers
+* Theme switching based on image
+* Animations (Framer Motion)
+
+---
+
+## Conclusion
+
+This project demonstrates:
+
+* Strong **UI/UX design skills**
+* Clean **component architecture**
+* Effective **state management**
+* Real-world **interactive behavior**
+
+---
+
+⭐ Built as part of a frontend engineering challenge.
+
